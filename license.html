@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Anvilnest license</title>
+<meta name="claude:search" content="The software license agreement for Anvilnest, a closed-source self-hosted project hub. It sets out the free Personal Edition for one member and the paid Team Edition, what buyers may not do, third-party components such as Forgejo, data and AI services, fees, warranty and liability. A plain black-and-white legal page with a mint top bar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#000);--ink:light-dark(#0b0b0b,#f2f2f2);--mute:light-dark(#555,#a3a3a3);--line:light-dark(#e2e2e2,#262626);--field:light-dark(#b8f5d0,#000);--fieldInk:light-dark(#0b0b0b,#b8f5d0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+nav{background:var(--field);color:var(--fieldInk);border-bottom:1px solid light-dark(#8fdcb0,#1d1d1d)}
+nav div{max-width:760px;margin:0 auto;padding:12px max(5vw,16px);display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+nav a{color:inherit;text-decoration:none;font-weight:600}
+nav .logo{font:700 20px "Space Grotesk",sans-serif;margin-right:auto}
+main{max-width:760px;margin:0 auto;padding:clamp(28px,5vw,64px) max(5vw,16px)}
+h1,h2{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.1}
+h1{font-size:clamp(30px,4.4vw,44px);margin:0 0 10px}
+h2{font-size:22px;margin:34px 0 8px}
+p,li{max-width:68ch}
+ul{padding-left:22px}li{margin:6px 0}
+.note{border:2px dashed #e0a100;background:light-dark(#fff6d6,#2a2200);color:light-dark(#5c4300,#ffd666);border-radius:10px;padding:12px 16px;margin:18px 0 8px;font-size:15px}
+.ph{outline:2px dashed #e0a100;outline-offset:2px;border-radius:4px;background:light-dark(#fff6d6,#2a2200);color:light-dark(#5c4300,#ffd666);padding:0 4px}
+.sub{color:var(--mute)}
+a:focus-visible{outline:3px solid #3b82f6;outline-offset:3px}
+footer{border-top:1px solid var(--line);margin-top:40px;padding-top:16px;color:var(--mute);font-size:14px}
+</style>
+</head>
+<body>
+<nav><div><a class="logo" href="index.html">Anvilnest</a><a href="index.html#editions">Editions</a><a href="index.html#install">Install</a></div></nav>
+<main>
+<h1>Anvilnest Software License Agreement</h1>
+<p class="note">Draft. A lawyer should check this agreement before sales start.</p>
+
+<p>This agreement is between <strong>Thirawat Bamrung</strong> ("we") and the person or organization that buys or installs the Software ("you"). By installing or using the Software, you accept this agreement.</p>
+
+<h2>1. Definitions</h2>
+<ul>
+<li><strong>Software:</strong> the Anvilnest core server, its board, CLI, MCP server, skills, Docker Compose files, documentation and updates we provide, in object or container form.</li>
+<li><strong>Order:</strong> the purchase record that lists your plan, number of members, projects, term and fees.</li>
+<li><strong>Member:</strong> a person with an account on your installation.</li>
+<li><strong>Third-party components:</strong> software made by others that ships with or runs beside the Software, such as Forgejo.</li>
+</ul>
+
+<h2>2. License</h2>
+<p>The Software comes in two editions.</p>
+<p>Personal Edition (free): we give you a free, non-exclusive, non-transferable license to install and run the Software on servers you control, with one Member account only. You need no Order or fee. Adding a second Member needs a Team Edition license key.</p>
+<p>Team Edition (paid): while you pay the fees in your Order, we give you a non-exclusive, non-transferable license to install and run the Software on servers you control, for your own organization's internal projects, within the limits of your Order.</p>
+
+<h2>3. What you may not do</h2>
+<ul>
+<li>Copy the Software, except one backup copy.</li>
+<li>Reverse engineer, decompile or try to get the source code, except where the law allows it despite this term.</li>
+<li>Sell, rent, sublicense or share the Software with anyone outside your organization.</li>
+<li>Run the Software as a hosted service for other organizations.</li>
+<li>Remove license notices, or get around license keys or member limits.</li>
+<li>Use the Software to build a competing product.</li>
+</ul>
+
+<h2>4. Third-party components</h2>
+<p>Third-party components are covered by their own licenses, not this one. Forgejo is licensed under the GNU GPL version 3 or later, and its source code is available from the Forgejo project. Nothing in this agreement limits your rights under those licenses.</p>
+
+<h2>5. Your data and AI services</h2>
+<ul>
+<li>You own your projects, designs, code, tickets, wiki and logs.</li>
+<li>The Software runs on your server. We don't receive or access your data unless you send it to us for support.</li>
+<li>You supply your own AI provider account, such as a Claude API key. Your use of that provider is covered by its terms, and you pay its costs.</li>
+<li>AI output can be wrong. You are responsible for reviewing and approving work before you use it.</li>
+</ul>
+
+<h2>6. Fees, term and ending</h2>
+<ul>
+<li>Fees, billing period and term are set in your Order.</li>
+<li>If you don't pay, or you break this agreement and don't fix it within 30 days of our notice, we may end your license.</li>
+<li>When your license ends, you must stop using the Software. You keep your own data, including your project repos.</li>
+</ul>
+
+<h2>7. Updates and support</h2>
+<p>Updates and support are included as your Order says. We may change or stop features in future versions.</p>
+
+<h2>8. Ownership</h2>
+<p>We own the Software and all rights in it. You get only the rights written here. If you send us ideas or feedback, we may use them without owing you anything.</p>
+
+<h2>9. No warranty</h2>
+<p>The Software is provided "as is". To the extent the law allows, we give no warranty of any kind, including fitness for a purpose, accuracy of AI output, or uninterrupted running.</p>
+
+<h2>10. Limit of liability</h2>
+<p>To the extent the law allows, we aren't liable for lost profits, lost data or indirect damages. Our total liability is limited to the fees you paid us in the 12 months before the claim.</p>
+
+<h2>11. Governing law</h2>
+<p>This agreement is governed by the laws of the Commonwealth of Virginia. Disputes go to the courts of Virginia.</p>
+
+<h2>12. Whole agreement</h2>
+<p>This agreement and your Order are the whole agreement between us. If one part can't be enforced, the rest still applies.</p>
+
+<p>Questions: <a href="mailto:thirawatbram@gmail.com">thirawatbram@gmail.com</a></p>
+
+<footer>© 2026 Thirawat Bamrung · <a href="index.html">Back to Anvilnest</a></footer>
+</main>
+</body>
+</html>

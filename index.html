@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Anvilnest</title>
+<meta name="claude:search" content="A one-page product site for Anvilnest, a self-hosted project hub that turns a team's design into tickets by role and lets each member's own AI take work through MCP, a CLI or skills. It shows a live-looking ticket board, how it works, the six AI jobs, a free Personal Edition and a paid Team Edition, install steps with Docker Compose and a FAQ. Black and white with a mint colour field, like a software landing page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#000);--ink:light-dark(#0b0b0b,#f2f2f2);--mute:light-dark(#555,#a3a3a3);
+--line:light-dark(#e2e2e2,#262626);--card:light-dark(#fff,#0f0f0f);--soft:light-dark(#f4f4f4,#161616);
+--mint:#b8f5d0;--field:light-dark(#b8f5d0,#000);--fieldInk:light-dark(#0b0b0b,#b8f5d0);
+--btn:light-dark(#0b0b0b,#b8f5d0);--btnInk:light-dark(#fff,#000);
+--fe:#3b82f6;--mid:#8b5cf6;--be:#10b981;--warn:#f59e0b;--bad:#ef4444}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,system-ui,sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,4.6vw,52px);font-weight:700}
+h2{font-size:clamp(28px,3.4vw,40px);font-weight:700;margin-bottom:14px}
+h3{font-size:20px;font-weight:700}
+p{margin:0 0 12px;max-width:64ch}
+a{color:inherit}
+.band{padding-block:clamp(36px,5vw,80px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{font-size:18px;color:var(--mute);max-width:60ch}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px}
+
+/* placeholder marker */
+.ph{outline:2px dashed #e0a100;outline-offset:2px;border-radius:4px;background:light-dark(#fff6d6,#2a2200);color:light-dark(#5c4300,#ffd666);padding:0 4px}
+.soon{opacity:.6;cursor:default}
+.btn.soon{background:transparent;color:inherit;border-color:currentColor;border-style:dashed}
+.draft{background:light-dark(#fff6d6,#2a2200);color:light-dark(#5c4300,#ffd666);font-size:14px;text-align:center;padding:8px 16px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:var(--field);color:var(--fieldInk);border-bottom:1px solid light-dark(#8fdcb0,#1d1d1d)}
+nav .wrap{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:12px max(5vw,16px)}
+nav .logo{font:700 20px "Space Grotesk",sans-serif;display:flex;align-items:center;gap:8px;text-decoration:none}
+nav .links{display:flex;gap:16px;flex-wrap:wrap;margin-left:auto;align-items:center}
+nav .links a{text-decoration:none;font-weight:500;font-size:15px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border-radius:10px;font-weight:600;text-decoration:none;border:2px solid var(--btn);background:var(--btn);color:var(--btnInk);font-size:16px;cursor:pointer}
+.btn.ghost{background:transparent;color:inherit;border-color:currentColor}
+.btn:focus-visible,a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--fe);outline-offset:3px}
+nav .btn{min-height:40px;padding:0 14px;font-size:15px}
+
+/* hero */
+.hero{background:var(--field);color:var(--fieldInk)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero p.lead{color:inherit;opacity:.85;margin-top:18px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.facts{display:flex;gap:8px 20px;flex-wrap:wrap;margin-top:22px;font-size:14px;font-weight:500}
+.facts span::before{content:"✓ ";font-weight:700}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+
+/* board picture */
+.app{background:light-dark(#f6f7f9,#14171c);color:light-dark(#1d2430,#e8eaee);border-radius:14px;box-shadow:0 30px 60px -20px rgba(0,0,0,.35),0 0 0 1px rgba(0,0,0,.08);overflow:hidden;font-size:13px;line-height:1.35}
+.app .top{display:flex;align-items:center;gap:8px;padding:10px 14px;background:light-dark(#fff,#1d2128);border-bottom:1px solid light-dark(#e3e6eb,#2c323b);flex-wrap:wrap}
+.app .top i{width:10px;height:10px;border-radius:50%;background:#d9d9d9;display:inline-block}
+.app .top b{margin-left:6px;font-size:14px}
+.app .top .who{margin-left:auto;color:light-dark(#667085,#98a2b3);font-size:12px}
+.rel{margin:12px 14px 0;padding:10px 12px;background:light-dark(#fff,#1d2128);border:1px solid light-dark(#e3e6eb,#2c323b);border-radius:10px}
+.rel .bar{height:7px;background:light-dark(#eef0f3,#2c323b);border-radius:4px;margin-top:6px;overflow:hidden}
+.rel .bar i{display:block;height:100%;width:78%;background:var(--be)}
+.lanes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:12px 14px 14px}
+.lane h4{margin:0 0 8px;font-size:13px;display:flex;align-items:center;gap:6px}
+.lane h4 s{width:9px;height:9px;border-radius:50%;background:var(--c);display:inline-block}
+.lane.lock{opacity:.55}
+.tk{background:light-dark(#fff,#1d2128);border:1px solid light-dark(#e3e6eb,#2c323b);border-left:4px solid var(--c);border-radius:8px;padding:8px;margin-bottom:8px}
+.tk small{display:block;color:light-dark(#667085,#98a2b3);margin-top:4px;font-size:12px}
+.tg{display:inline-block;font-size:11px;padding:1px 6px;border-radius:10px;margin-top:5px;background:light-dark(#eef0f3,#2c323b)}
+.tg.w{background:var(--warn);color:#000}.tg.g{background:var(--be);color:#fff}
+.picnote{font-size:13px;margin-top:10px;opacity:.75}
+@media(max-width:560px){.lanes{grid-template-columns:minmax(0,1fr)}.lane.lock{display:none}}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:28px;border-top:3px solid var(--ink)}
+.steps div{padding:18px 18px 0 0}
+.steps b{display:block;font:700 44px/1 "Space Grotesk",sans-serif;margin-bottom:10px}
+.steps h3{margin-bottom:8px}
+.steps p{color:var(--mute);font-size:15px}
+@media(max-width:800px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:460px){.steps{grid-template-columns:minmax(0,1fr)}}
+
+/* jobs */
+.soft{background:var(--soft)}
+.jobs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:24px}
+.jobs div{background:var(--card);padding:20px}
+.jobs h3{margin-bottom:6px}
+.jobs p{color:var(--mute);font-size:15px;margin:0}
+@media(max-width:800px){.jobs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.jobs{grid-template-columns:minmax(0,1fr)}}
+.models{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;font-size:15px}
+.models span{padding:6px 12px;border-radius:20px;border:1px solid var(--line);background:var(--card)}
+
+/* plug in */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+@media(max-width:800px){.two{grid-template-columns:minmax(0,1fr)}}
+.ways{display:grid;gap:12px;margin-top:8px}
+.way{display:grid;grid-template-columns:90px minmax(0,1fr);gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.way b{font:700 18px "Space Grotesk",sans-serif}
+.way p{margin:0;color:var(--mute)}
+.term{background:#0b0b0b;color:#e8e8e8;border-radius:12px;padding:16px;font-size:14px}
+.term pre{margin:0}
+.term .c{color:#7d7d7d}.term .m{color:var(--mint)}
+
+/* editions */
+.eds{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-top:26px}
+@media(max-width:760px){.eds{grid-template-columns:minmax(0,1fr)}}
+.ed{border:2px solid var(--ink);border-radius:16px;padding:26px;display:flex;flex-direction:column;background:var(--card)}
+.ed.team{background:var(--field);color:var(--fieldInk);border-color:var(--fieldInk)}
+.ed .price{font:700 40px/1 "Space Grotesk",sans-serif;margin:14px 0 4px}
+.ed .per{font-size:15px;opacity:.8;margin-bottom:16px}
+.ed ul{list-style:none;padding:0;margin:0 0 22px;flex:1}
+.ed li{padding:8px 0;border-top:1px solid color-mix(in srgb,currentColor 18%,transparent)}
+.ed li::before{content:"✓  ";font-weight:700}
+.note{font-size:14px;color:var(--mute);margin-top:16px}
+
+/* install */
+.inst{counter-reset:s;list-style:none;padding:0;margin:24px 0 0;display:grid;gap:18px}
+.inst li{display:grid;grid-template-columns:48px minmax(0,1fr);gap:14px;align-items:start}
+.inst li::before{counter-increment:s;content:counter(s);font:700 22px/44px "Space Grotesk",sans-serif;width:44px;height:44px;text-align:center;border-radius:50%;background:var(--mint);color:#0b0b0b}
+.inst h3{margin:8px 0 6px}
+.inst p{color:var(--mute)}
+.code{position:relative;background:#0b0b0b;color:#e8e8e8;border-radius:10px;padding:14px 16px;margin-top:6px}
+.code pre{margin:0;padding-right:70px}
+.copy{position:absolute;top:8px;right:8px;min-height:36px;padding:0 12px;border-radius:8px;border:1px solid #444;background:#1c1c1c;color:#e8e8e8;font:500 13px Inter,sans-serif;cursor:pointer}
+
+/* faq */
+details{border-top:1px solid var(--line);padding:4px 0}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font:600 18px "Space Grotesk",sans-serif;padding:14px 0;min-height:44px;list-style-position:outside}
+details p{color:var(--mute)}
+
+/* footer */
+footer{background:var(--field);color:var(--fieldInk)}
+footer .wrap{display:flex;gap:16px 32px;flex-wrap:wrap;align-items:center}
+footer .links{display:flex;gap:18px;flex-wrap:wrap;margin-left:auto}
+footer small{opacity:.8}
+@media(prefers-reduced-motion:no-preference){.btn{transition:transform .15s}.btn:hover{transform:translateY(-1px)}}
+</style>
+</head>
+<body>
+
+
+<nav aria-label="Main">
+<div class="wrap">
+<a class="logo" href="#top"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect x="1" y="1" width="24" height="24" rx="6" fill="currentColor"/><rect x="5" y="6" width="4" height="14" rx="1.5" fill="#3b82f6"/><rect x="11" y="6" width="4" height="10" rx="1.5" fill="#8b5cf6"/><rect x="17" y="6" width="4" height="12" rx="1.5" fill="#10b981"/></svg><span>Anvilnest</span></a>
+<div class="links">
+<a href="#how">How it works</a>
+<a href="#editions">Editions</a>
+<a href="#install">Install</a>
+<a href="#faq">FAQ</a>
+<span class="soon">Docs coming soon</span>
+<a class="btn" href="#editions">Get it</a>
+</div>
+</div>
+</nav>
+
+<header class="hero band" id="top">
+<div class="wrap">
+<div>
+<h1>Your design becomes tickets, and every teammate's AI picks up the right work</h1>
+<p class="lead">Anvilnest is a self-hosted project hub. It keeps your concept, designs and rules in one place, turns the design into tickets for each role, and lets every member plug in their own AI to take work, open pull requests and get reviewed.</p>
+<div class="cta">
+<a class="btn" href="#install">Start free</a>
+<a class="btn ghost" href="#editions">See Team Edition</a>
+</div>
+<div class="facts"><span>Runs on your server</span><span>Docker Compose</span><span>Git built in</span><span>Works with Claude, Cursor and more</span></div>
+</div>
+
+<div>
+<div class="app" role="img" aria-label="The ticket board: a release progress bar and three lanes of tickets, front end, middle and back end">
+<div class="top"><i></i><i></i><i></i><b>Demo game</b><span class="who">Alex · Front end · holds 2 of 4</span></div>
+<div class="rel"><strong>Release: design v3</strong> · 14 of 18 tickets merged<div class="bar"><i></i></div></div>
+<div class="lanes">
+<div class="lane" style="--c:var(--fe)"><h4><s></s>Front end</h4>
+<div class="tk">Login screen<small>Alex · working · Size S</small><span class="tg">Done when: 3 of 4 checks</span></div>
+<div class="tk">Inventory UI<small>Open · Size M</small></div>
+<div class="tk">Menu: new settings tab<small>Design change</small><span class="tg w">Waits for lead</span></div>
+</div>
+<div class="lane" style="--c:var(--mid)"><h4><s></s>Middle (anyone)</h4>
+<div class="tk">Save game feature<small>Alex + Sam · shared</small></div>
+<div class="tk">Fix: settings not saving<small>Reported by Sam's AI</small><span class="tg g">Bug fix, straight on</span></div>
+<div class="tk">Character art: idle pose<small>Kim · submitted by hand</small></div>
+</div>
+<div class="lane lock" style="--c:var(--be)"><h4><s></s>Back end 🔒</h4>
+<div class="tk">Player data API<small>Sam · quiet 3 days</small><span class="tg w">Flagged</span></div>
+<div class="tk">Leaderboard service<small>Sam · in review</small></div>
+<div class="tk">Matchmaking<small>AI review: 2 of 3 failed</small></div>
+</div>
+</div>
+</div>
+<div class="picnote">Example board with sample project and names.</div>
+</div>
+</div>
+</header>
+
+<section class="band" id="how">
+<div class="wrap">
+<h2>How it works</h2>
+<p class="lead">Finish the design first, then let the core run the board. People and their AIs pull work; a person always approves what gets merged.</p>
+<div class="steps">
+<div><b>1</b><h3>Add your design</h3><p>Put the concept, designs and project rules in the hub. They live as files in the project's own Git repo.</p></div>
+<div><b>2</b><h3>AI makes the tickets</h3><p>The planner splits the design into tickets of 1 to 2 days, tags each lane and maps what depends on what. The lead approves the first batch.</p></div>
+<div><b>3</b><h3>Members pull work</h3><p>Each role sees its own lane plus a shared middle lane. Take a ticket and it's locked to you, up to four at a time.</p></div>
+<div><b>4</b><h3>Review, approve, merge</h3><p>Work comes in as a pull request. The AI reviewer checks it against the ticket and design, then a teammate or the lead approves the merge.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band soft" id="jobs">
+<div class="wrap">
+<h2>Six AI jobs keep the project moving</h2>
+<p class="lead">One model plays every job with different instructions, so the core stays small. You set a monthly budget and the core warns you at about 80%.</p>
+<div class="jobs" id="jobGrid"></div>
+<div class="models"><span>Big model for planning and major design changes</span><span>Small fast model day to day</span><span>Your own Claude API key</span></div>
+</div>
+</section>
+
+<section class="band" id="plugin">
+<div class="wrap two">
+<div>
+<h2>Bring your own AI</h2>
+<p class="lead">Each member connects the AI they already use. It signs in as them, so it only sees the lanes their role allows, and it reads the project rules before it can take a ticket.</p>
+<div class="ways">
+<div class="way"><b>MCP</b><p>Add the core's address to Claude, Cursor or another MCP app. Suggest, take and submit tickets from the chat.</p></div>
+<div class="way"><b>CLI</b><p>Pull tickets and open pull requests from the terminal.</p></div>
+<div class="way"><b>Skills</b><p>Markdown files that teach any AI how this project takes tickets and writes PRs.</p></div>
+<div class="way"><b>By hand</b><p>No AI? Take tickets on the board and upload art, sound or documents with the Submit button.</p></div>
+</div>
+</div>
+<div class="term" aria-label="Example terminal session">
+<pre><span class="c"># example session</span>
+<span class="m">$</span> core next
+Suggested: Inventory UI  (front end, size M)
+<span class="m">$</span> core take inventory-ui
+Locked to you. Rules and design sent to your AI.
+<span class="m">$</span> core submit
+Pushed branch inventory-ui, opened PR #42.
+AI review: passed 4 of 4 checks. Waiting for a teammate to approve.</pre>
+</div>
+</div>
+</section>
+
+<section class="band soft" id="editions">
+<div class="wrap">
+<h2>Two editions, same software</h2>
+<p class="lead">Start alone for free. When your team joins, a Team Edition license key unlocks more members on the same install.</p>
+<div class="eds">
+<div class="ed">
+<h3>Personal Edition</h3>
+<div class="price">Free</div>
+<div class="per">For one person</div>
+<ul>
+<li>The full core: planner, board, reviewer and all six AI jobs</li>
+<li>Git hosting with Forgejo built in</li>
+<li>MCP server, CLI and skills</li>
+<li>One member account</li>
+<li>Your data stays on your server</li>
+</ul>
+<a class="btn ghost" href="#install">Install free</a>
+</div>
+<div class="ed team">
+<h3>Team Edition</h3>
+<div class="price">$5</div>
+<div class="per">Per member, each month · unlimited members</div>
+<ul>
+<li>Everything in Personal</li>
+<li>Unlimited members, with roles and locked lanes</li>
+<li>Lead and backup lead with hand-over</li>
+<li>Private repo for sensitive work</li>
+<li>Optional GitHub mirror</li>
+</ul>
+<span class="btn soon" aria-disabled="true">Buy Team Edition: coming soon</span>
+</div>
+</div>
+<p class="note">Payment is handled by Lemon Squeezy. You get your license key by email after checkout. Your AI provider bills you separately for AI use.</p>
+</div>
+</section>
+
+<section class="band" id="install">
+<div class="wrap two">
+<div>
+<h2>Install in four steps</h2>
+<p class="lead">Any server works: a home machine, a small cloud server or your company's own. You need Docker with Compose and a Claude API key.</p>
+<span class="btn soon" aria-disabled="true" style="margin-top:8px">Download: coming soon</span>
+</div>
+<ol class="inst">
+<li id="install-1"><div><h3>Get the Compose file</h3><p>One file starts the core and board, Forgejo for Git, and a test runner. The download is coming soon.</p></div></li>
+<li><div><h3>Start it</h3>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code>docker compose up -d</code></pre></div></div></li>
+<li><div><h3>Run first setup</h3><p>Open the board in your browser. It asks for your domain, your Claude API key and where to save backups. Whoever installs it becomes the first lead.</p></div></li>
+<li><div><h3>Add your team</h3><p>On Team Edition, enter your license key, then add each member's email and role. They get a sign-in link by email.</p></div></li>
+</ol>
+</div>
+</section>
+
+<section class="band soft" id="faq">
+<div class="wrap two">
+<div>
+<h2>Questions</h2>
+<p class="lead">Full docs are coming soon.</p>
+</div>
+<div id="faqList"></div>
+</div>
+</section>
+
+<footer class="band">
+<div class="wrap">
+<div><strong>Anvilnest</strong><br><small>Self-hosted project hub with AI ticketing.</small></div>
+<div class="links">
+<span class="soon">Docs coming soon</span>
+<a href="license.html">License</a>
+<a href="#editions">Editions</a>
+<a href="mailto:thirawatbram@gmail.com">thirawatbram@gmail.com</a>
+</div>
+<small style="flex-basis:100%">© 2026 Thirawat Bamrung. Forgejo is licensed separately under the GNU GPL v3 or later.</small>
+</div>
+</footer>
+
+<script>
+{
+const jobs=[
+["Planner","Reads the design and breaks it into tickets with lanes, sizes and dependencies."],
+["Dispatcher","Unlocks tickets into lanes when their dependencies are done and locks each one on take."],
+["Reviewer","Checks every pull request against its ticket, the design and the lead's rules."],
+["Watcher","Flags tickets quiet for three days and spots each new design change."],
+["Memory keeper","Writes a short wiki note after each approved ticket, kept in Git."],
+["Maintainer","Watches server health, restarts what crashes and fixes small bugs after tests pass."]
+];
+document.getElementById('jobGrid').innerHTML=jobs.map(j=>`<div><h3>${j[0]}</h3><p>${j[1]}</p></div>`).join('');
+
+const faq=[
+["Is it open source?","No. Anvilnest is closed source and licensed per edition under the <a href=\"license.html\">Anvilnest license</a>. Forgejo, the Git server that runs beside it, keeps its own GNU GPL license."],
+["Where does my data live?","On your server. Projects, designs, code, tickets, wiki and logs stay with you, and we don't receive your data."],
+["Which AI does it use?","The core's six jobs use the Claude API with your own key: a bigger model for planning and major changes, a small fast one day to day. Members connect whatever AI they already use."],
+["Does every member need an AI?","No. Anyone can take tickets and submit work by hand from the board, including art, sound and documents."],
+["What happens when the AI budget runs out?","At 100% of the monthly budget, the reviewer and maintainer keep running so work never stalls. The planner, watcher and memory keeper pause until the lead raises the budget or the month ends."],
+["What kinds of projects fit?","Any: web, iOS, Android, desktop or games. The core handles designs, tickets, rules and pull requests, not your project's language."],
+["Can I keep a copy on GitHub?","Yes. The lead can turn on a GitHub mirror, and Forgejo pushes the project there after every push. It's off by default."],
+["What happens if a member leaves?","The lead removes them. Their open tickets go back to the lane, their access and AI token stop at once, and their unmerged branches are kept for whoever picks up the work."]
+];
+document.getElementById('faqList').innerHTML=faq.map(q=>`<details><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('');
+
+document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()=>{
+const t=b.parentElement.querySelector('code').textContent;
+try{await navigator.clipboard.writeText(t);b.textContent='Copied'}catch(e){b.textContent='Copy failed'}
+setTimeout(()=>{b.textContent='Copy'},1600);
+}));
+}
+</script>
+</body>
+</html>
