@@ -36,7 +36,7 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding-top:16px;color:v
 <main>
 <h1>Anvilnest Software License Agreement</h1>
 <p class="sub">Version 1 draft, last updated December 14, 2026</p>
-<p class="note">Draft. Each highlighted question still needs an answer, and a lawyer should check this agreement before sales start.</p>
+<p class="note">Draft. A lawyer should check this agreement before sales start.</p>
 
 <p>This agreement is between <strong>Thirawat Bamrung</strong> ("we", "us") and the person or organization that installs, uses or buys the Software ("you"). You accept it when you click to accept it, install or use the Software, or buy a Team Edition subscription. If you accept it for an organization, you confirm that you are allowed to bind that organization. If you don't accept it, don't install or use the Software.</p>
 
@@ -53,9 +53,9 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding-top:16px;color:v
 </ul>
 
 <h2>2. License</h2>
-<p><strong>Personal Edition.</strong> We give you a free, non-exclusive, non-transferable license to install and run the Software on servers you control, for one Member only. You need no Order or fee. <span class="ph">Question: may that one person use the Personal Edition for paid or client work, or only for their own projects?</span></p>
+<p><strong>Personal Edition.</strong> We give you a free, non-exclusive, non-transferable license to install and run the Software on servers you control, for one Member only. You need no Order or fee. That one Member may use it for any of their own work, including paid or client work.</p>
 <p><strong>Team Edition.</strong> While your subscription is active and paid, we give you a non-exclusive, non-transferable license to install and run the Software on servers you control, for your organization's own projects, for up to the number of Members in your Order. Members may include your employees and the contractors who work on your projects. There is no limit on how many Members you can buy.</p>
-<p><strong>Copies.</strong> You may make the copies you need to install, run, back up and test the Software on servers you control. <span class="ph">Question: does one License key cover one installation only, or may it also run on a test or staging server?</span></p>
+<p><strong>Copies.</strong> You may make the copies you need to install, run, back up and test the Software on servers you control. Each License key covers one live installation and one test or staging installation.</p>
 
 <h2>3. What you may not do</h2>
 <ul>
@@ -71,16 +71,17 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding-top:16px;color:v
 <h2>4. Buying, billing and renewal (Team Edition)</h2>
 <ul>
 <li>You buy the Team Edition through our reseller, Lemon Squeezy. It takes your payment, charges any sales tax or VAT and sends your invoices, under its own terms. Its terms cover payment, and this agreement covers the license.</li>
-<li>The price is $5 per Member per month, plus any tax, unless your Order shows another price. <span class="ph">Question: monthly billing only, or yearly too? And when you add Members partway through a billing period, are they charged at once or from the next bill?</span></li>
+<li>The price is $5 per Member per month, plus any tax, unless your Order shows another price. You choose monthly or yearly billing at checkout.</li>
 <li>Your subscription renews automatically at the end of each billing period until you cancel. The checkout shows the price and that it renews before you buy.</li>
 <li>You can cancel at any time in your Lemon Squeezy customer portal or by emailing us. Cancelling stops the next renewal, and your Team Edition license stays active until the end of the period you already paid for.</li>
-<li>Refunds: <span class="ph">Question: no refunds, or refunds within a set number of days?</span></li>
+<li>We don't give refunds, including for part of a billing period, except where the law requires one. You can try the Personal Edition for free before you buy.</li>
+<li>If you add Members partway through a billing period, they are charged from your next bill. If you remove Members, your next bill goes down.</li>
 <li>We may change the price for future billing periods. We will email you before your next billing period starts, and you can cancel before the new price applies.</li>
 </ul>
 
 <h2>5. When payment stops or the license ends</h2>
 <ul>
-<li>If you cancel, or a payment fails and isn't made up, your Team Edition license ends at the end of the last paid period. Your installation then falls back to the Personal Edition limits, so only one Member can use it. <span class="ph">Question: confirm the License key check works this way.</span></li>
+<li>If you cancel, or a payment fails and isn't made up, your Team Edition license ends at the end of the last paid period. Your installation then falls back to the Personal Edition limits, so only one Member can use it. You keep all Your Data.</li>
 <li>We may end your license if you break this agreement and don't fix it within 30 days after we tell you. We may end it at once if you share your License key or get around License keys or Member limits.</li>
 <li>When your Team Edition license ends, you must stop using the License key and stop using the Software beyond what the Personal Edition allows. If your whole license ends for a breach, you must stop using the Software.</li>
 <li>We never delete Your Data. It stays on your server, including your Forgejo repos.</li>
@@ -91,7 +92,7 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding-top:16px;color:v
 <ul>
 <li>You own Your Data. We get no rights in it.</li>
 <li>The Software runs on your server. We don't receive or access Your Data unless you send it to us, for example to get help.</li>
-<li>To check your License key, the Software may send the key and an installation ID to our license service. It never sends Your Data. <span class="ph">Question: does the key check connect to the internet, and is this all it sends?</span></li>
+<li>The License key check runs offline on your server. It sends nothing to us or to anyone else.</li>
 <li>You are responsible for backing up Your Data and for the security of your servers.</li>
 <li>You connect your own AI provider account, such as a Claude API key. That provider's terms cover your use of it, and you pay its costs, including the cost of AI jobs the Software runs for you within the budget you set.</li>
 <li>If you turn on an outside service, such as a GitHub mirror, Your Data goes to that service under its terms.</li>
@@ -120,8 +121,8 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding-top:16px;color:v
 <p class="caps">The Software is provided "as is" and "as available". To the extent the law allows, we give no warranty of any kind, express or implied, including merchantability, fitness for a particular purpose, non-infringement, accuracy of AI output, or uninterrupted or error-free running.</p>
 
 <h2>11. Limit of liability</h2>
-<p class="caps">To the extent the law allows, we aren't liable for indirect, incidental, special or consequential damages, lost profits or revenue, lost or damaged data, business interruption, or AI provider charges, even if we were told they might happen. Our total liability for all claims is limited to the greater of the fees you paid us in the 12 months before the claim and a fixed amount.</p>
-<p><span class="ph">Question: what fixed minimum amount, such as $100, so the limit isn't zero for Personal Edition users?</span> Nothing in this agreement limits liability that the law doesn't allow us to limit.</p>
+<p class="caps">To the extent the law allows, we aren't liable for indirect, incidental, special or consequential damages, lost profits or revenue, lost or damaged data, business interruption, or AI provider charges, even if we were told they might happen. Our total liability for all claims is limited to the greater of the fees you paid us in the 12 months before the claim and US$100.</p>
+<p>Nothing in this agreement limits liability that the law doesn't allow us to limit.</p>
 
 <h2>12. Changes to this agreement</h2>
 <p>We may update this agreement. We will post the new version on this page with a new date, and email Team Edition customers before it applies. A change applies to the Team Edition from your next billing period, and to the Personal Edition from the next version you install. If you don't agree to a change, you can cancel before it applies.</p>
